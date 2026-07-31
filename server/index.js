@@ -8,7 +8,7 @@ const httpServer = createServer(app);
 
 const io = new Server(httpServer, {
     cors: {
-        origin: ["https:boboye.vercel.app"],
+        origin: ["https://boboye.vercel.app", "http://localhost:5173"],
         methods: ["GET", "POST"],
     },
 });
@@ -32,8 +32,8 @@ let shopData = {
     tiktokUsername: "@thebarberpost",
     tiktokProfileUrl: "https://www.tiktok.com/@thebarberpost",
     tiktokVideos: [
-        { id: "7161869801363672326", caption: "Executive Fade 🔥" },
-        { id: "7200000000000000000", caption: "Beard Sculpt 💈" },
+        { id: "7161869801363672326", url: "https://www.tiktok.com/@thebarberpost/video/7161869801363672326", caption: "Executive Fade 🔥" },
+        { id: "7200000000000000000", url: "https://www.tiktok.com/@thebarberpost/video/7200000000000000000", caption: "Beard Sculpt 💈" },
     ],
     address: "123 Monochrome Ave, City",
     workingHours: "Mon–Sat: 9:00 AM – 8:00 PM",

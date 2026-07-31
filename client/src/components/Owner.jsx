@@ -22,7 +22,7 @@ export default function Owner() {
             <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-14">
 
                 {/* Header */}
-                <div ref={secRef} className="scroll-reveal mb-[clamp(40px,7vw,70px)]">
+                <div ref={secRef} className=" mb-[clamp(40px,7vw,70px)]">
                     <span className="section-eyebrow">The Craftsman</span>
                     <h2 className="section-title">About the Studio</h2>
                     <span className="gold-line mt-4" />
@@ -32,7 +32,7 @@ export default function Owner() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-[clamp(40px,8vw,90px)] items-start">
 
                     {/* Images */}
-                    <div ref={imgRef} className="scroll-reveal relative" style={{ minHeight: "clamp(360px, 50vw, 580px)" }}>
+                    <div ref={imgRef} className=" relative" style={{ minHeight: "clamp(360px, 50vw, 580px)" }}>
                         {owner.images?.[0] && (
                             <div className="absolute top-0 left-0 w-[78%] overflow-hidden" style={{ aspectRatio: "3/4" }}>
                                 <img src={owner.images[0]} alt={owner.fullName} className="w-full h-full object-cover" />
@@ -63,7 +63,7 @@ export default function Owner() {
                     </div>
 
                     {/* Text */}
-                    <div ref={textRef} className="scroll-reveal flex flex-col gap-7">
+                    <div ref={textRef} className=" flex flex-col gap-7">
                         <div>
                             <span className="text-[#c9a84c]/80 uppercase tracking-[4px] text-xs block mb-2" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
                                 {owner.role}

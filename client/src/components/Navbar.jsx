@@ -30,7 +30,7 @@ export default function Navbar({ onAdminClick }) {
                 className={`fixed top-0 left-0 right-0 z-[500] transition-all duration-500
                     ${scrolled
                         ? "bg-white/95 border-b border-[#e8e8e8] shadow-[0_2px_20px_rgba(0,0,0,0.06)]"
-                        : "bg-transparent"
+                        : "bg-white/40"
                     }`}
             >
                 <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-14 h-[68px] flex items-center justify-between">
