@@ -41,16 +41,10 @@ function VideoCard({ video, index }) {
 
             {/* Hover overlay */}
             <div className="gallery-card-overlay">
-                <div className="flex flex-col gap-1.5 w-full">
-                    {video.caption && (
-                        <p className="text-white text-xs leading-snug line-clamp-2" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-                            {video.caption}
-                        </p>
-                    )}
-                    <span className="text-[#c9a84c] text-[10px] uppercase tracking-[3px]" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-                        Watch on TikTok →
-                    </span>
-                </div>
+                <span className="text-[#c9a84c] text-[10px] uppercase tracking-[3px]"
+                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+                    Watch on TikTok →
+                </span>
             </div>
 
             {/* TikTok badge */}
@@ -102,7 +96,7 @@ export default function TikTokGallery() {
                         {/* Portrait grid */}
                         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
                             {videos.map((v, i) => (
-                                <VideoCard key={v.id || v.url || i} video={v} index={i} />
+                                <VideoCard key={v.url || i} video={v} index={i} />
                             ))}
                         </div>
 

@@ -28,12 +28,11 @@ const ADMIN_CREDENTIALS = {
 let shopData = {
     shopName: "Boboye Next",
     logoUrl: "/logo.png",
-    phone: "2348000000000",
-    tiktokUsername: "@thebarberpost",
-    tiktokProfileUrl: "https://www.tiktok.com/@thebarberpost",
+    phone: "08141343759",
+    tiktokUsername: "@boboyenext",
+    tiktokProfileUrl: "https://vm.tiktok.com/ZS9hYAk4yqUNN-JjnFA",
     tiktokVideos: [
-        { id: "7161869801363672326", url: "https://www.tiktok.com/@thebarberpost/video/7161869801363672326", caption: "Executive Fade 🔥" },
-        { id: "7200000000000000000", url: "https://www.tiktok.com/@thebarberpost/video/7200000000000000000", caption: "Beard Sculpt 💈" },
+        { url: "https://vm.tiktok.com/ZS4MnB13Q/" },
     ],
     address: "123 Monochrome Ave, City",
     workingHours: "Mon–Sat: 9:00 AM – 8:00 PM",
@@ -49,11 +48,11 @@ let shopData = {
         },
     ],
     owner: {
-        fullName: "Marcus 'Noir' Sterling",
+        fullName: "Adeyemi Adeboboye",
         role: "Master Barber & Founder",
         vision:
             "To redefine modern masculinity through precision grooming, creating a sanctuary where every man leaves feeling like his best self.",
-        bio: "With over 15 years of experience, Marcus blends classic barbering techniques with contemporary styling. What started as a single chair has evolved into Noir Barber Studio—a testament to relentless dedication to the craft.",
+        bio: "With over 15 years of experience, Adeboboye blends classic barbering techniques with contemporary styling. What started as a single chair has evolved into Noir Barber Studio—a testament to relentless dedication to the craft.",
         images: [
             "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80",
             "https://images.unsplash.com/photo-1622288432450-277d0fce5b95?auto=format&fit=crop&w=600&q=80",
@@ -166,9 +165,31 @@ io.on("connection", (socket) => {
             password === ADMIN_CREDENTIALS.password
         ) {
             socket.join("admin_room");
-            cb({ success: true });
+            // Return a simple session token (credentials hash) the client
+            // can store in localStorage and use to skip the login form
+            const token = Buffer.from(`${username}:${password}`).toString("base64");
+            cb({ success: true, token });
         } else {
             cb({ success: false, message: "Wrong credentials" });
+        }
+    });
+
+    // ── ADMIN: re-authenticate with stored token ──────────────────
+    socket.on("admin_reauth", ({ token }, cb) => {
+        try {
+            const decoded = Buffer.from(token, "base64").toString("utf8");
+            const [username, password] = decoded.split(":");
+            if (
+                username === ADMIN_CREDENTIALS.username &&
+                password === ADMIN_CREDENTIALS.password
+            ) {
+                socket.join("admin_room");
+                cb?.({ success: true });
+            } else {
+                cb?.({ success: false });
+            }
+        } catch {
+            cb?.({ success: false });
         }
     });
 
