@@ -18,7 +18,7 @@ export function SocketProvider({ children }) {
     };
 
     useEffect(() => {
-        const socket = io("http://localhost:4000", {
+        const socket = io("https://boboye.onrender.com", {
             transports: ["websocket", "polling"],
         });
         socketRef.current = socket;
