@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SocketProvider, useSocket } from "./context/SocketContext";
 import Loader from "./components/Loader";
 import Navbar from "./components/Navbar";
@@ -15,7 +15,20 @@ import Toast from "./components/Toast";
 function AppContent() {
     const { shopData, toast } = useSocket();
     const [loaded, setLoaded] = useState(false);
-    const [showAdmin, setShowAdmin] = useState(false);
+    const [path, setPath] = useState(window.location.pathname);
+    const isAdminPage = path === "/admin";
+
+    useEffect(() => {
+        const onPopState = () => setPath(window.location.pathname);
+        window.addEventListener("popstate", onPopState);
+        return () => window.removeEventListener("popstate", onPopState);
+    }, []);
+
+    const goTo = (nextPath) => {
+        window.history.pushState({}, "", nextPath);
+        setPath(nextPath);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
 
     return (
         <>
@@ -28,30 +41,35 @@ function AppContent() {
             )}
 
             <div className={`transition-opacity duration-700 ${loaded ? "opacity-100" : "opacity-0"}`}>
-                <Navbar onAdminClick={() => setShowAdmin(true)} />
-                <main>
-                    {/* 1. Hero — full-screen landing */}
-                    <Hero />
+                {isAdminPage ? (
+                    <AdminPanel onBack={() => goTo("/")} />
+                ) : (
+                    <>
+                        <Navbar onAdminClick={() => goTo("/admin")} />
+                        <main>
+                            {/* 1. Hero — full-screen landing */}
+                            <Hero />
 
-                    {/* 2. Services */}
-                    <Services />
+                            {/* 2. Services */}
+                            <Services />
 
-                    {/* 3. About / Owner — its own dedicated page section */}
-                    <Owner />
+                            {/* 3. About / Owner — its own dedicated page section */}
+                            <Owner />
 
-                    {/* 4. TikTok Gallery */}
-                    <TikTokGallery />
+                            {/* 4. TikTok Gallery */}
+                            <TikTokGallery />
 
-                    {/* 5. Live Slots */}
-                    <Slots />
+                            {/* 5. Live Slots */}
+                            <Slots />
 
-                    {/* 6. Appointment Booking — separated from slots */}
-                    <Booking />
-                </main>
-                <Footer />
+                            {/* 6. Appointment Booking — separated from slots */}
+                            <Booking />
+                        </main>
+                        <Footer />
+                    </>
+                )}
             </div>
 
-            {showAdmin && <AdminPanel onClose={() => setShowAdmin(false)} />}
             <Toast toast={toast} />
         </>
     );

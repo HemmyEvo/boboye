@@ -27,13 +27,13 @@ export default function Navbar({ onAdminClick }) {
     return (
         <>
             <nav
-                className={`fixed top-0 left-0 right-0 z-[500] transition-all duration-500
+                className={` z-[500] transition-all duration-500
                     ${scrolled
                         ? "bg-white/95 border-b border-[#e8e8e8] shadow-[0_2px_20px_rgba(0,0,0,0.06)]"
                         : "bg-white/40"
                     }`}
             >
-                <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-14 h-[68px] flex items-center justify-between">
+                <div className="max-w-[1400px] mx-auto py-10 px-5 sm:px-8 lg:px-14 h-[70px] flex items-center justify-between">
 
                     {/* Brand */}
                     <a
@@ -41,12 +41,12 @@ export default function Navbar({ onAdminClick }) {
                         className="flex items-center gap-3"
                         onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}
                     >
-                        <div className="w-9 h-9 rounded-full overflow-hidden border border-[#c9a84c]/40">
+                        <div className="w-16 h-16 rounded-full overflow-hidden border border-[#c9a84c]/40">
                             <img src={shopData?.logoUrl || "/logo.png"} alt="logo" className="w-full h-full object-cover" />
                         </div>
                         <span
                             className="font-bold text-[#111111] hidden sm:block"
-                            style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.15rem", letterSpacing: "0.05em" }}
+                            style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.65rem", letterSpacing: "0.05em" }}
                         >
                             {shopData?.shopName || "Boboye"}
                         </span>
@@ -63,14 +63,9 @@ export default function Navbar({ onAdminClick }) {
 
                     {/* Right actions */}
                     <div className="flex items-center gap-3">
-                        <div className="hidden sm:flex items-center gap-2 text-[10px] text-[#111111]/30 uppercase tracking-widest">
-                            <span className={`w-1.5 h-1.5 rounded-full dot-pulse ${isConnected ? "bg-[#22c55e]" : "bg-red-400"}`} />
-                            <span>{onlineCount} live</span>
-                        </div>
-
                         <button
                             onClick={() => handleNav("#booking")}
-                            className="btn-gold text-[10px] px-5 py-2.5 hidden sm:flex"
+                            className="btn-gold text-[13px] px-5 py-2.5 hidden sm:flex"
                         >
                             Book Now
                         </button>

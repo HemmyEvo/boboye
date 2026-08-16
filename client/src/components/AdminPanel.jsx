@@ -375,7 +375,7 @@ function ShopSettings() {
 // ─── MAIN PANEL ───────────────────────────────────────────────────────────────
 const TABS = ["Slots", "Appointments", "Settings"];
 
-export default function AdminPanel({ onClose }) {
+export default function AdminPanel({ onBack }) {
     const { emit } = useSocket();
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [tab, setTab] = useState("Slots");
@@ -399,10 +399,8 @@ export default function AdminPanel({ onClose }) {
     };
 
     return (
-        <div className="fixed inset-0 z-[9000] flex items-stretch justify-end">
-            <div className="absolute inset-0 bg-[#111111]/30" onClick={onClose} />
-
-            <div className="relative z-10 w-full max-w-2xl h-full overflow-y-auto bg-white border-l border-[#e8e8e8] flex flex-col shadow-[-20px_0_60px_rgba(0,0,0,0.08)]">
+        <div className="min-h-screen bg-[#fafafa]">
+            <div className="w-full max-w-6xl mx-auto min-h-screen bg-white border-x border-[#e8e8e8] flex flex-col">
 
                 {/* Header */}
                 <div className="flex items-center justify-between px-6 py-5 border-b border-[#e8e8e8] sticky top-0 bg-white z-10">
@@ -419,9 +417,9 @@ export default function AdminPanel({ onClose }) {
                                     hover:border-red-200 hover:text-red-400 transition-all uppercase tracking-widest"
                                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Logout</button>
                         )}
-                        <button onClick={onClose}
+                        <button onClick={onBack}
                             className="w-9 h-9 border border-[#e8e8e8] flex items-center justify-center
-                                text-[#111111]/40 hover:text-[#111111] hover:border-[#111111]/20 transition-all">✕</button>
+                                text-[#111111]/40 hover:text-[#111111] hover:border-[#111111]/20 transition-all">←</button>
                     </div>
                 </div>
 

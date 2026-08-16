@@ -25,78 +25,7 @@ const ADMIN_CREDENTIALS = {
     password: "boboye2024", // owner changes this in the admin panel at runtime
 };
 
-let shopData = {
-    shopName: "Boboye Next",
-    logoUrl: "/logo.png",
-    phone: "08141343759",
-    tiktokUsername: "@boboyenext",
-    tiktokProfileUrl: "https://vm.tiktok.com/ZS9hYAk4yqUNN-JjnFA",
-    tiktokVideos: [
-        { url: "https://vm.tiktok.com/ZS4MnB13Q/" },
-    ],
-    address: "123 Monochrome Ave, City",
-    workingHours: "Mon–Sat: 9:00 AM – 8:00 PM",
-    heroMedia: [
-        {
-            url: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&q=80&w=1920",
-        },
-        {
-            url: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&q=80&w=1920",
-        },
-        {
-            url: "https://luxbarberlounge.com/cdn/shop/files/bk0i8789.jpg?v=1698094457&width=3840",
-        },
-    ],
-    owner: {
-        fullName: "Adeyemi Adeboboye",
-        role: "Master Barber & Founder",
-        vision:
-            "To redefine modern masculinity through precision grooming, creating a sanctuary where every man leaves feeling like his best self.",
-        bio: "With over 15 years of experience, Adeboboye blends classic barbering techniques with contemporary styling. What started as a single chair has evolved into Noir Barber Studio—a testament to relentless dedication to the craft.",
-        images: [
-            "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80",
-            "https://images.unsplash.com/photo-1622288432450-277d0fce5b95?auto=format&fit=crop&w=600&q=80",
-        ],
-    },
-    services: [
-        {
-            id: "svc_1",
-            name: "The Executive Fade",
-            price: "₦5,000",
-            description:
-                "Premium skin fade with razor sharp line-up and hot towel treatment.",
-            image:
-                "https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=500&q=80",
-        },
-        {
-            id: "svc_2",
-            name: "Classic Cut & Beard Sculpt",
-            price: "₦7,500",
-            description:
-                "Standard tailored haircut paired with a precision beard trim, shape up, and oil finish.",
-            image:
-                "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=500&q=80",
-        },
-        {
-            id: "svc_3",
-            name: "Buzz Cut & Lineup",
-            price: "₦3,000",
-            description:
-                "Clean, even buzz cut all around finished with a crisp razor lineup.",
-            image:
-                "https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?auto=format&fit=crop&w=500&q=80",
-        },
-        {
-            id: "svc_4",
-            name: "Textured Crop & Dye",
-            price: "₦12,000",
-            description:
-                "Modern textured top with high-grade semi-permanent color application.",
-            image:
-                "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=500&q=80",
-        },
-    ],
-};
+let shopData = {};
 
 // Slots: owner controls open/close + capacity
 let slots = [

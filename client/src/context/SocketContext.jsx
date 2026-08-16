@@ -1,12 +1,13 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { io } from "socket.io-client";
+import { initialShopData } from "../data/initialShopData";
 
 const SocketContext = createContext(null);
 
 export function SocketProvider({ children }) {
     const socketRef = useRef(null);
     const [isConnected, setIsConnected] = useState(false);
-    const [shopData, setShopData] = useState(null);
+    const [shopData, setShopData] = useState(initialShopData);
     const [slots, setSlots] = useState([]);
     const [appointments, setAppointments] = useState([]);
     const [onlineCount, setOnlineCount] = useState(0);
@@ -18,7 +19,7 @@ export function SocketProvider({ children }) {
     };
 
     useEffect(() => {
-        const socket = io("https://boboye.onrender.com", {
+        const socket = io("http://localhost:4000", {
             transports: ["websocket", "polling"],
         });
         socketRef.current = socket;
@@ -27,13 +28,13 @@ export function SocketProvider({ children }) {
         socket.on("disconnect", () => setIsConnected(false));
 
         socket.on("state_init", ({ shopData, slots, appointments }) => {
-            setShopData(shopData);
+            setShopData((current) => ({ ...current, ...(shopData || {}) }));
             setSlots(slots);
             setAppointments(appointments);
         });
 
         socket.on("shop_updated", (data) => {
-            setShopData(data);
+            setShopData((current) => ({ ...current, ...(data || {}) }));
         });
 
         socket.on("slots_updated", (data) => {

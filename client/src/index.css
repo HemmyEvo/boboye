@@ -66,7 +66,7 @@
 
     /* ─── Section headings ───────────────────────────────────── */
     .section-eyebrow {
-        @apply text-[#c9a84c] uppercase tracking-[4px] text-xs font-semibold block mb-3;
+        @apply text-[#c9a84c] uppercase tracking-[4px] text-base font-semibold block mb-3;
     }
 
     .section-title {
@@ -76,7 +76,7 @@
     }
 
     .section-sub {
-        @apply text-[#111111]/45 text-sm mt-3 leading-relaxed;
+        @apply text-[#111111]/45 text-base mt-3 leading-relaxed;
     }
 
     /* ─── Gold divider ───────────────────────────────────────── */
@@ -192,8 +192,8 @@
 /* ─── Nav link ───────────────────────────────────────────────── */
 .nav-link {
     position: relative;
-    color: rgba(17, 17, 17, 0.5);
-    font-size: 0.7rem;
+    color: rgba(15, 15, 15, 0.911);
+    font-size: 1rem;
     text-transform: uppercase;
     letter-spacing: 0.12em;
     transition: color 0.3s;
